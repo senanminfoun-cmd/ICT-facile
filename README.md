@@ -3,7 +3,8 @@
 Application mobile (PWA) pour mesurer l'index cardio-thoracique (ICT) sur la photo d'une radiographie thoracique de face (PA) prise sur négatoscope.
 
 - Fonctionne hors ligne une fois installée (Android et iPhone).
-- Photo depuis l'appareil ou la galerie, masquage des noms, points déplaçables, ICT et diamètres en mm (calibrage sur la largeur du film).
+- Photo depuis l'appareil ou la galerie, masquage des noms, points déplaçables, ICT et diamètres en % du thorax.
+- Une IA intégrée (modèle léger de 1 Mo, qui tourne sur le téléphone sans Internet) propose les 6 points ; le radiologue les vérifie et les corrige.
 - Signale les mesures impossibles ou peu fiables.
 - Historique et annotations stockés uniquement sur le téléphone.
 
