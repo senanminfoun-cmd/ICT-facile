@@ -199,7 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <button class="btn small" id="copyCode" type="button">Copier pour le bloc-notes</button>
       </div>
     </div>
-    <p class="legal">Outil d'aide à la mesure, non certifié comme dispositif médical. Le radiologue reste seul responsable de l'interprétation. Les seuils affichés sont indicatifs. <span class="ver">Version 2.2</span></p>
+    <p class="legal">Outil d'aide à la mesure, non certifié comme dispositif médical. Le radiologue reste seul responsable de l'interprétation. Les seuils affichés sont indicatifs. <span class="ver">Version 2.3</span></p>
   </section>
 </div>
 
@@ -609,7 +609,7 @@ async function newCode(){
 }
 function showCode(c,scroll){$('#caseBox').hidden=!c;$('#caseCode').textContent=c||'';if(c&&scroll)$('#caseBox').scrollIntoView({behavior:'smooth',block:'center'})}
 function noteText(){const c=$('#caseCode').textContent,id=$('#refInt').value.trim(),age=$('#ageIn').value;
-  return `ICT Facile – ${c}\nDate : ${new Date().toLocaleDateString('fr-FR')}\nNom et prénom : \nÂge : ${age?age+' ans':''}\nIdentifiant : ${id}\nICT : ${S.last?fmt(S.last.ict):''}`}
+  return `NOM ET PRÉNOM : \nICT Facile – ${c}\nDate : ${new Date().toLocaleDateString('fr-FR')}\nÂge : ${age?age+' ans':''}\nIdentifiant : ${id}\nICT : ${S.last?fmt(S.last.ict):''}`}
 if(!isFramed&&navigator.share)$('#shareNote').hidden=false;
 $('#shareNote').addEventListener('click',async()=>{try{await navigator.share({title:'ICT Facile '+$('#caseCode').textContent,text:noteText()})}catch(e){}});
 $('#copyCode').addEventListener('click',()=>{const t=noteText();try{navigator.clipboard.writeText(t).then(()=>toast('Copié : collez-le dans le bloc-notes et ajoutez le nom.'),()=>toast($('#caseCode').textContent))}catch(e){toast($('#caseCode').textContent)}});
